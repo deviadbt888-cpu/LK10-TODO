@@ -73,7 +73,7 @@
                 <!-- 03. Searching -->
                 <form id="search-form" action="" method="get" class="mb-6">
                     <div class="flex gap-2">
-                        <input type="text" name="search" value="{{old('task') }}"
+                        <input type="text" name="search" value="{{ request('search') }}"
                             placeholder="Masukkan kata kunci"
                             class="flex-1 w-full px-4 py-2 border border-gray-300 rounded-md">
                         <button type="submit" 

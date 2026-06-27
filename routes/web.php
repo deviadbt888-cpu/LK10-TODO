@@ -23,7 +23,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::put('/todo/{id}', [TodoController::class, 'update'])->name('todo.update');
     Route::delete('/todo/{id}', [TodoController::class, 'destroy'])->name('todo.destroy');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
-});
 
-// --- API Endpoint (JSON) ---
-Route::get('/api/todos', [TodoController::class, 'apiIndex']);
+    // --- API Endpoint (JSON) ---
+    Route::get('/api/todos', [TodoController::class, 'apiIndex']);
+});

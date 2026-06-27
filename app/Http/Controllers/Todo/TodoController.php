@@ -5,42 +5,28 @@ namespace App\Http\Controllers\Todo;
 use App\Http\Controllers\Controller;
 use App\Models\Todo;
 use Illuminate\Http\Request;
+use App\Http\Requests\TodoRequest;
 
 class TodoController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $todos = Todo::all();
+        $todos = Todo::search($request->query('search'))->get();
         return view('todo.app', compact('todos'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(TodoRequest $request)
     {
-
-        $request->validate([
-            'task' => 'required |min : 5 | max: 25'
-        ], [
-            'task.required' => 'Task Wajib Diisi',
-            'task.min' => 'Task Minimal 5 Karakter',
-            'task.max' => 'Task Maksimum 25 Karakter',
-        ]);
+        $validated = $request->validated();
 
         $data = [
-            'task' => $request->input('task'),
+            'task' => $validated['task'],
             'is_done' => false
         ];
         Todo::create($data);
@@ -49,40 +35,15 @@ class TodoController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(TodoRequest $request, string $id)
     {
-
-        $request->validate([
-            'task' => 'required|min:5|max:25'
-        ], [
-            'task.required' => 'Task wajib diisi',
-            'task.min' => 'Task minimal 5 karakter',
-            'task.max' => 'Task maksimal 25 karakter'
-
-        ]);
-
+        $validated = $request->validated();
         $todo = Todo::findOrFail($id);
 
         $todo->update([
-            'task' => $request->input('task'),
+            'task' => $validated['task'],
             'is_done' => $request->boolean('is_done')
         ]);
 
